@@ -1,0 +1,27 @@
+#+TITLE: NOTES
+#+DATE: <2026-08-11 Tue>
+
+=Mini Project 1: Temperature/Unit Converter (CLI)=
+
+* What to build:
+  A command-line tool that converts values between units — at minimum Celsius, Fahrenheit, and Kelvin — based on user input, and keeps running until the user exits.
+
+  ~Celsius~ ~Farenheit~ ~Kelvin~
+
+  + =Celsius Kelvin= :: Celsius + 273.15
+  + =Farenheit Celsius= :: Celsius = (Fahrenheit - 32) / 1.8
+  
+**Expectations:**
+- Takes input interactively (stdin) or via command-line arguments — your choice
+- Supports converting between at least 3 temperature units, in both directions
+- Uses an `enum` to represent the units, and `match` to handle conversion logic
+- Handles bad input without crashing — invalid numbers, unknown units, malformed commands should print a clear message and let the user continue, not panic
+- Uses `Result` and proper error handling rather than `.unwrap()` everywhere
+- Code is organized into multiple functions, not everything crammed into `main`
+- Loops until the user explicitly quits
+
+**Stretch goal, optional:** extend it to a second unit category (distance, weight, etc.) in a way that doesn't require duplicating the whole program.
+
+**Done means:** it runs, converts correctly both directions, doesn't crash on bad input, and you can explain every line if someone asks why it's written that way.
+
+Build it however you want — structure, function breakdown, argument parsing approach are all your call. Ping me when it's done or if you get stuck on something specific.
