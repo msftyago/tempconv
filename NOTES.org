@@ -8,8 +8,9 @@
 
   ~Celsius~ ~Farenheit~ ~Kelvin~
 
-  + =Celsius Kelvin= :: Celsius + 273.15
-  + =Farenheit Celsius= :: Celsius = (Fahrenheit - 32) / 1.8
+  + Celsius to Fahrenheit Formula: (°C * 1.8) + 32 = °F
+
+  + Fahrenheit to Celsius Formula: (°F - 32) / 1.8 = °C
   
 **Expectations:**
 - Takes input interactively (stdin) or via command-line arguments — your choice
