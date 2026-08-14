@@ -1,4 +1,4 @@
-use std::io;
+use std::{io, process::exit};
 
 #[derive(Debug)]
 enum Ops {
@@ -42,15 +42,26 @@ fn main() -> io::Result<()> {
         "c" => Ops::FromCelsius,
         "f" => Ops::FromFarenheit,
         "k" => Ops::FromKelvin,
-        _ => todo!(),
+        _ => {
+            eprintln!("No operation");
+            exit(1);
+        }
     };
 
     dbg!(ops_selection);
 
     let mut buffer: String = String::from("");
-    print!("Enter: ");
+    println!("Enter: ");
     io::stdin().read_line(&mut buffer)?;
-    println!("{} shfajsdsfhba", buffer);
 
+    let buffer = buffer.trim();
+
+    let buffer_float = match buffer.parse::<f64>() {
+        Ok(val) => val,
+        Err(err) => {
+            eprintln!("Couldn't parse the number: {:?}", err);
+            exit(1);
+        }
+    };
     Ok(())
 }
